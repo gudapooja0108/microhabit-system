@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 220 20% 20%;
+
+    --card: 40 30% 97%;
+    --card-foreground: 220 20% 20%;
+
+    --popover: 40 30% 97%;
+    --popover-foreground: 220 20% 20%;
+
+    --primary: 152 35% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 30 40% 95%;
+    --secondary-foreground: 220 20% 25%;
+
+    --muted: 40 20% 94%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 25 60% 92%;
+    --accent-foreground: 25 40% 30%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 20% 90%;
+    --input: 40 20% 90%;
+    --ring: 152 35% 50%;
+
+    --radius: 1rem;
+
+    --sage: 152 25% 45%;
+    --sage-light: 152 30% 94%;
+    --peach: 20 70% 90%;
+    --peach-dark: 20 50% 65%;
+    --lavender: 260 40% 92%;
+    --lavender-dark: 260 30% 60%;
+    --sky: 200 60% 90%;
+    --sky-dark: 200 50% 55%;
+    --warm: 35 50% 93%;
+    --warm-dark: 35 40% 55%;
+    --rose: 350 50% 92%;
+    --rose-dark: 350 40% 60%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/80 backdrop-blur-md border border-border/50 shadow-soft;
+  }
+  .gradient-sage {
+    background: linear-gradient(135deg, hsl(var(--sage-light)), hsl(var(--sky)));
+  }
+  .gradient-warm {
+    background: linear-gradient(135deg, hsl(var(--peach)), hsl(var(--warm)));
+  }
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(152 40% 40%));
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--sage)), hsl(var(--sky-dark)));
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 4px; }
+
+/* Breathing animation */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.3); opacity: 1; }
+}
+.animate-breathe { animation: breathe 4s ease-in-out infinite; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+@keyframes water-fill {
+  0% { height: 0%; }
+  100% { height: 100%; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
